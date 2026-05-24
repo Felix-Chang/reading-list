@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
-import { Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, DM_Mono, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -10,9 +10,15 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const dmMono = DM_Mono({
-  variable: "--font-mono",
+  variable: "--font-dm-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+});
+
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -29,7 +35,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html
         lang="en"
-        className={`${jakarta.variable} ${dmMono.variable} h-full antialiased`}
+        className={`${jakarta.variable} ${dmMono.variable} ${barlowCondensed.variable} h-full antialiased`}
       >
         <body className="min-h-full flex flex-col font-sans">{children}</body>
       </html>
